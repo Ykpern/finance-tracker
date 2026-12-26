@@ -1,0 +1,10 @@
+const assert = require("node:assert/strict");
+const { totals, add, remove } = require("./transaction_ledger.js");
+let items = add([], "Salary", 100, "income", "1");
+items = add(items, "Food", 25.15, "expense", "2");
+assert.deepEqual(totals(items), { income: 10000, expense: 2515, net: 7485 });
+assert.deepEqual(totals(remove(items, "2")), { income: 10000, expense: 0, net: 10000 });
+assert.throws(() => add(items, "", 1, "expense", "3"));
+assert.throws(() => add(items, "Invalid", -10, "expense", "3"));
+assert.throws(() => add(items, "Invalid", 1, "unknown", "3"));
+console.log("Finance model tests passed");

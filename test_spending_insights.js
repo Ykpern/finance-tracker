@@ -1,0 +1,11 @@
+const assert = require("node:assert/strict");
+const {inspect} = require("./spending_insights.js");
+const {analyze} = require("./budget_report.js");
+const data = require("./examples/scenario.json");
+const snapshot = JSON.stringify(data);
+const result = inspect(data);
+assert.equal(result.budgetOverrun,500); assert.equal(result.categories[0].name,"food");
+assert.deepEqual(analyze(data).engineeringAnalysis, result);
+assert.equal(JSON.stringify(data), snapshot);
+assert.doesNotThrow(() => JSON.stringify(result));
+console.log("Engineering analysis verified");
