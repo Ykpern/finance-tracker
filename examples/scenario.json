@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "kind": "income",
+      "cents": 10000,
+      "description": "Income"
+    },
+    {
+      "kind": "expense",
+      "cents": 2300,
+      "description": "Food"
+    },
+    {
+      "kind": "expense",
+      "cents": 1200,
+      "description": "Travel"
+    }
+  ],
+  "budget": 30
+}
