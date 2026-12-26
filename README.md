@@ -8,20 +8,26 @@ This browser-based ledger focuses on transparent integer-cent arithmetic and a l
 
 The ledger stores amounts as integer cents, updates totals and persists records in browser local storage. The report derives net balance and budget status. The spending-insights module groups normalized descriptions and calculates each group's expense share, savings-rate arithmetic and budget overrun.
 
+### Integer-cent ledger and budget insights
+
+The browser report derives balance and budget from local records, then the independent grouping calculates expense concentration.
+
 ```mermaid
 flowchart TD
-    A["Local transaction entries"]
-    B["Calculate balance and budget"]
-    C["Group expense descriptions"]
-    D["Report history and JSON export"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["Inspect or export JSON"]
+    A["Transaction records in browser storage"] --> B{"Next transaction kind?"}
+    B -->|Income| C["Accumulate income cents"]
+    B -->|Expense| D["Accumulate expense cents"]
+    D --> E["Group normalized expense description"]
+    B -->|Invalid| X["Reject invalid transaction"]
+    C --> F{"More records?"}
+    E --> F
+    F -->|Yes| B
+    F -->|No| G["Calculate net and budget overrun"]
+    F -->|No| H["Rank categories by expense amount and share"]
+    G --> I["Generate JSON report"]
+    H --> I
+    I --> J["Retain in-memory snapshot and export if requested"]
 ```
-
-The two branches use the same input. `spending_insights.js` contributes its own findings to the report assembled by `budget_report.js`, so the results can be inspected side by side.
 
 ## Getting started
 
